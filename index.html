@@ -1,0 +1,1527 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>জার্মানি মিশন: সেফ-ট্র্যাক (Summer ’29 + Winter ’29 ফলব্যাক)</title>
+    <!-- Google Fonts: Anek Bangla & Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chart.js (Graceful SVG/HTML fallback handled in JS if offline) -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
+      defer
+    ></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Left Sidebar (Bottom scrollable bar on mobile) -->
+    <nav class="sidebar" aria-label="প্রধান মেনু">
+      <div class="brand">
+        <span style="font-size: 28px">🚀</span>
+        <div>
+          জার্মানি মিশন
+          <small>সিয়াম • T-Kurs ২০২৬–২৯</small>
+        </div>
+      </div>
+      <button data-tab="home" class="on">🏠 হোম</button>
+      <button data-tab="exam">📝 টেস্ট রুটিন</button>
+      <button data-tab="road">🗺️ রোডম্যাপ</button>
+      <button data-tab="money">💰 বাজেট ও আয়</button>
+      <button data-tab="lang">🇩🇪 জার্মান ভাষা</button>
+      <button data-tab="track">✅ ট্র্যাকার</button>
+      <button data-tab="visa">🛂 ভিসা ও সাহায্য</button>
+      <div class="spacer"></div>
+      <button id="themeBtn" class="theme-btn" aria-label="থিম পরিবর্তন">
+        🌗 ডার্ক মোড
+      </button>
+    </nav>
+
+    <main>
+      <!-- Persistent Live Date, Time & Countdown Bar -->
+      <div class="live-bar" role="status" aria-live="polite">
+        <div class="live-left">
+          <span id="liveDate">📅 লোড হচ্ছে...</span>
+          <span id="liveClock" class="live-pill clock">⏰ --:--:--</span>
+        </div>
+        <span id="liveStatus" class="live-pill"
+          >🎯 কাউন্টডাউন লোড হচ্ছে...</span
+        >
+      </div>
+
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section class="view on" id="tab-home">
+        <div class="hero">
+          <div class="hero-badges">
+            <span class="hero-badge">🛡️ মূল লক্ষ্য: Summer 2029</span>
+            <span class="hero-badge alt">🔁 ফলব্যাক: Winter 2029/30</span>
+          </div>
+          <h1>সিয়ামের জার্মানি যাত্রা</h1>
+          <p>
+            সেফ-ট্র্যাক (T-Kurs → B.Sc. Embedded / Mechatronics / IT) • ভিসা
+            স্ট্যাম্প না হওয়া পর্যন্ত BD H+ ব্যাকআপ চালু থাকবে।
+          </p>
+          <ol class="route">
+            <li data-end="2027-01-25">টেস্ট</li>
+            <li data-end="2027-07-18">HSC</li>
+            <li data-end="2027-08-31">পাসপোর্ট</li>
+            <li data-end="2027-11-30">A1</li>
+            <li data-end="2028-03-31">A2</li>
+            <li data-end="2028-06-30">B1</li>
+            <li data-end="2028-09-30">B2</li>
+            <li data-end="2028-12-31">আবেদন</li>
+            <li data-end="2029-02-28">ভিসা</li>
+            <li data-end="2029-04-30">যাত্রা</li>
+          </ol>
+        </div>
+
+        <!-- 6 KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi accent-red">
+            <div class="label">📝 টেস্ট পরীক্ষা (৪–২৫ জানু)</div>
+            <div class="value" id="kpiTest">--</div>
+            <div class="sub">কৃষিশিক্ষা নেই • ১৩টি পত্র</div>
+          </div>
+          <div class="kpi accent-indigo">
+            <div class="label">🎓 HSC (সম্ভাব্য ৬ জুন ’২৭)</div>
+            <div class="value" id="kpiHsc">--</div>
+            <div class="sub">লক্ষ্য: GPA-5 + গণিত/ফিজিক্স</div>
+          </div>
+          <div class="kpi accent-gold">
+            <div class="label">💰 নিরাপদ বাজেট</div>
+            <div class="value">৳২২–২৩ লাখ</div>
+            <div class="sub">ইন্স্যুরেন্স, যাতায়াত ও Kautionসহ</div>
+          </div>
+          <div class="kpi accent-teal">
+            <div class="label">🏦 ব্লকড অ্যাকাউন্ট</div>
+            <div class="value">€11,904</div>
+            <div class="sub">২০২৬–২৭ নিশ্চিত (€992/মাস)</div>
+          </div>
+          <div class="kpi accent-emerald">
+            <div class="label">🇩🇪 ভাষার লক্ষ্য</div>
+            <div class="value">Goethe B2</div>
+            <div class="sub">দক্ষতা + Fachsprache + বাফার</div>
+          </div>
+          <div class="kpi accent-teal">
+            <div class="label">💼 বৈধ কাজের সীমা</div>
+            <div class="value">১৪০ দিন/বছর</div>
+            <div class="sub">≤২০ ঘণ্টা/সপ্তাহ = ২.৫ দিন</div>
+          </div>
+        </div>
+
+        <!-- Next Upcoming Test Exam Highlight Card -->
+        <div class="next-exam" id="nextExamCard">
+          <div>
+            <span class="badge red">🎯 পরবর্তী টেস্ট পরীক্ষা</span>
+            <h2 id="nextExamTitle" style="margin: 6px 0 2px">লোড হচ্ছে...</h2>
+            <p id="nextExamMeta" class="mute" style="margin: 0"></p>
+          </div>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              flex-wrap: wrap;
+            "
+          >
+            <div class="countdown-boxes" id="nextExamCountdown"></div>
+            <button class="btn" data-jump="exam">📋 পুরো রুটিন দেখো</button>
+          </div>
+        </div>
+
+        <!-- Visual Timeline (Gantt: Dec 2026 - Oct 2029) -->
+        <div class="card" style="margin: 16px 0">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 10px;
+            "
+          >
+            <div>
+              <h2 style="margin: 0">
+                🗺️ সেফ-ট্র্যাক ও Winter ’29 ফলব্যাক টাইমলাইন
+              </h2>
+              <small
+                >ডিসেম্বর ২০২৬ – অক্টোবর ২০২৯ (৩৫ মাস) • যেকোনো বারে ক্লিক বা
+                হোভার করো</small
+              >
+            </div>
+            <span class="badge teal">💡 ভিসা পর্যন্ত BD ব্যাকআপ চালু</span>
+          </div>
+          <div class="scroll">
+            <div class="gantt-wrap" id="ganttChart"></div>
+          </div>
+          <div class="swipe-hint">
+            👈 ডানে-বামে সোয়াইপ করে পুরো টাইমলাইন দেখো 👉
+          </div>
+          <div class="gantt-info" id="ganttInfo"></div>
+        </div>
+
+        <!-- Progress Doughnuts -->
+        <div class="grid-2">
+          <div class="card">
+            <h3>
+              📌 মাইলস্টোন সম্পন্ন
+              <span class="badge teal" id="homeTaskTxt">০ / ১৯</span>
+            </h3>
+            <div class="chart-box">
+              <canvas id="taskRing"></canvas>
+              <div
+                id="taskRingFb"
+                class="ring-fallback"
+                style="display: none"
+              ></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>
+              📄 ডকুমেন্ট প্রস্তুত
+              <span class="badge emerald" id="homeDocTxt">০ / ১৩</span>
+            </h3>
+            <div class="chart-box">
+              <canvas id="docRing"></canvas>
+              <div
+                id="docRingFb"
+                class="ring-fallback"
+                style="display: none"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified Updates + Profile -->
+        <div class="grid-2">
+          <div class="card" style="border-left: 5px solid var(--red)">
+            <h3>🆕 যাচাইকৃত জরুরি আপডেট (২৪ ডিসেম্বর ২০২৬)</h3>
+            <ul class="clean-list">
+              <li>
+                🖥️ <b>১ জানু ২০২৭ থেকে নতুন নিয়ম:</b> পুরোনো ওয়েটিং লিস্ট
+                স্থায়ীভাবে বন্ধ; বৈধ অ্যাডমিশন লেটার পেলেই
+                <b>digital.diplo.de/studium</b>
+                পোর্টালে আবেদন।
+              </li>
+              <li>
+                🏦 <b>ব্লকড অ্যাকাউন্ট ২০২৭:</b> মাসে <b>€992</b> (বছরে
+                <b>€11,904</b>) ২০২৭-এও অপরিবর্তিত থাকছে (আগস্ট ২০২৬ নোটিশ)।
+              </li>
+              <li>
+                💶 <b>নতুন মজুরি (১ জানু ’২৭):</b> ন্যূনতম মজুরি
+                <b>€14.60/ঘণ্টা</b> ও Minijob সীমা <b>€633/মাস</b> (গ্রস)।
+              </li>
+              <li>
+                🚫 <b>Coracle বন্ধ:</b> ডিসেম্বর ’২৬ অনুযায়ী Coracle নতুন আবেদন
+                নিচ্ছে না — Expatrio বা Fintiba ব্যবহার করো।
+              </li>
+              <li>
+                📄 <b>মূল কাগজ ও ছবি:</b> ভিসায় মূল সার্টিফিকেট আবশ্যক; ছবি
+                (৩৫×৪৫ মিমি) <b>≤৬ মাস</b> পুরোনো; ট্রাভেল ইন্স্যুরেন্স
+                <b>≥৩ মাস</b>।
+              </li>
+              <li>
+                🔁 <b>Winter 2029/30 ফলব্যাক:</b> Einladung বা B2 রিটেক/ভিসায়
+                দেরি হলে প্যানিক না করে মে–১৫ জুলাই ’২৯-এ Winter সেমিস্টারে
+                আবেদন করবে!
+              </li>
+            </ul>
+          </div>
+          <div class="card" style="border-left: 5px solid var(--indigo)">
+            <h3>👤 প্রোফাইল সারসংক্ষেপ</h3>
+            <ul class="clean-list">
+              <li>
+                🧑‍🎓 <b>নাম:</b> মো: আরমান উদ্দিন সিয়াম (MD Arman Uddin Shiam)
+              </li>
+              <li>
+                🏫 <b>কলেজ:</b> সরকারি কেশব চন্দ্র কলেজ (ক্লাস ১২, বিজ্ঞান)
+              </li>
+              <li>🏆 <b>SSC ২০২৫:</b> GPA-5 (A+)</li>
+              <li>📍 <b>অবস্থান:</b> হাটগোপালপুর, ঝিনাইদহ, বাংলাদেশ</li>
+              <li>
+                🛂 <b>ভিসা পোর্টাল:</b> digital.diplo.de/studium (বাংলাদেশের
+                জন্য <b>APS লাগে না</b>)
+              </li>
+              <li>
+                💻 <b>শক্তি:</b> গণিত, পদার্থবিজ্ঞান, কোডিং, ESP32 / ESP8266
+                (GitHub)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: TEST EXAM ROUTINE ==================== -->
+      <section class="view" id="tab-exam">
+        <div
+          class="card"
+          style="
+            background: linear-gradient(
+              135deg,
+              var(--indigo-soft),
+              var(--gold-soft)
+            );
+            border-left: 6px solid var(--indigo);
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            <div>
+              <h1 style="margin-bottom: 6px">
+                📝 নির্বাচনী পরীক্ষা ২০২৭ (বিজ্ঞান বিভাগ)
+              </h1>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <span class="badge indigo"
+                  >📅 ৪ জানুয়ারি – ২৫ জানুয়ারি ২০২৭</span
+                >
+                <span class="badge red"
+                  >⏰ প্রতিদিন সকাল ৯:০০ – দুপুর ১২:০০টা</span
+                >
+                <span class="badge emerald"
+                  >✅ কৃষিশিক্ষা নেই (৪র্থ বিষয় জীববিজ্ঞান)</span
+                >
+                <span class="badge gold">👔 ইউনিফর্ম বাধ্যতামূলক</span>
+              </div>
+            </div>
+            <div
+              class="no-print"
+              style="display: flex; gap: 8px; flex-wrap: wrap"
+            >
+              <button id="toggleExamView" class="btn secondary">
+                📊 টেবিল ভিউ
+              </button>
+              <button id="printExamBtn" class="btn">
+                🖨️ রুটিন প্রিন্ট করো
+              </button>
+            </div>
+          </div>
+          <div style="margin-top: 14px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-weight: 700;
+                font-size: 14px;
+              "
+            >
+              <span>🎯 পরীক্ষার অগ্রগতি</span>
+              <span id="examProgTxt">০ / ১৩ সম্পন্ন</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" id="examProgBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pills no-print" id="examFilters">
+          <button class="pill on" data-ef="all">✨ সব (১৩)</button>
+          <button class="pill" data-ef="bangla">📖 বাংলা</button>
+          <button class="pill" data-ef="english">🇬🇧 ইংরেজি</button>
+          <button class="pill" data-ef="ict">💻 আইসিটি</button>
+          <button class="pill" data-ef="physics">⚡ পদার্থ</button>
+          <button class="pill" data-ef="chem">🧪 রসায়ন</button>
+          <button class="pill" data-ef="math">📐 গণিত</button>
+          <button class="pill" data-ef="bio">🧬 জীববিজ্ঞান</button>
+        </div>
+
+        <div id="examContainer"></div>
+      </section>
+
+      <!-- ==================== TAB 3: ROADMAP ==================== -->
+      <section class="view" id="tab-road">
+        <h1>🗺️ সেফ-ট্র্যাক রোডম্যাপ (২০২৬–২০২৯+)</h1>
+        <p class="mute">
+          দুই স্তরের নিরাপদ পরিকল্পনা: Plan A (Summer ’29) + Plan B (Winter
+          ’29/30 ফলব্যাক) + পাসপোর্ট রিনিউ ও BD H+ ব্যাকআপ।
+        </p>
+
+        <div class="grid-2">
+          <div class="card" style="border-top: 4px solid var(--teal)">
+            <h2>🛡️ Plan A: Summer 2029 (মূল লক্ষ্য)</h2>
+            <ul class="clean-list">
+              <li>
+                🇩🇪 <b>শুরু:</b> সেপ্টেম্বর ২০২৭, Goethe Online Live A1 (প্রতি
+                লেভেল ৯ সপ্তাহ)।
+              </li>
+              <li>
+                📘 <b>পাসপোর্ট:</b> ১৮ বছর পূর্ণ হওয়ার পর (মেয়াদ ২০২৯-এ শেষ হলে)
+                ২০২৮-এর শুরুতে নতুন ১০ বছরের পাসপোর্ট রিনিউ।
+              </li>
+              <li>
+                📨 <b>আবেদন:</b> অক্টো–নভে ২০২৮ (সাধারণ ডেডলাইন: ১৫ জানু ’২৯),
+                B2 সার্টিফিকেটসহ।
+              </li>
+              <li>✈️ <b>যাত্রা:</b> ভিসা সময়ে হলে মার্চ–এপ্রিল ২০২৯।</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--amber)">
+            <h2>🔁 Plan B: Winter 2029/30 (নিরাপদ ফলব্যাক)</h2>
+            <ul class="clean-list">
+              <li>
+                🧩 <b>কখন লাগবে?</b> জানু–ফেব ’২৮ BD ভর্তি পরীক্ষার সাথে A2-এর
+                চাপ হলে, B2-এর কোনো মডিউল রিটেক লাগলে, বা ভিসায় দেরি হলে।
+              </li>
+              <li>
+                📨 <b>আবেদন:</b> মে–জুন ২০২৯ (সাধারণ ডেডলাইন: ১৫ জুলাই ’২৯) —
+                কোনো তাড়াহুড়ো নেই!
+              </li>
+              <li>🛂 <b>ভিসা ও ব্লকড:</b> জুলাই–আগস্ট ২০২৯।</li>
+              <li>
+                ✈️ <b>যাত্রা:</b> সেপ্টেম্বর–অক্টোবর ২০২৯ (মূল উইন্টার
+                সেমিস্টার)।
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="card"
+          style="
+            background: var(--gold-soft);
+            border-left: 6px solid var(--gold);
+            margin-bottom: 16px;
+          "
+        >
+          <h3 style="margin-bottom: 4px">
+            💡 এখনই A1 বন্ধ রাখা ও Winter ’২৯ ফলব্যাক রাখা কেন সবচেয়ে
+            বুদ্ধিমানের কাজ?
+          </h3>
+          <p style="margin: 0">
+            টেস্ট ও HSC রেজাল্ট খারাপ হলে জার্মানি বা BD — দুটোই নষ্ট হবে। আবার
+            Goethe B2 শেষ <b>৩০ সেপ্টে ’২৮</b> আর Summer আবেদন
+            <b>১ অক্টো ’২৮</b>-এ মাঝখানে খুব কম বাফার থাকে। তাই Plan A-তে এগোও,
+            আর কোনো ধাপে ১–২ মাস দেরি হলে বিনা চাপে Plan B (Winter ’২৯/৩০)-তে
+            শিফট করো!
+          </p>
+        </div>
+
+        <!-- 10 Step Accordions -->
+        <div id="roadmapSteps"></div>
+
+        <!-- Quarter-by-Quarter Table -->
+        <details style="margin-top: 18px" open>
+          <summary>
+            📊 এক নজরে কোয়ার্টার-ভিত্তিক সূচি (ডিসে’২৬ – অক্টো’২৯ • BD
+            ব্যাকআপসহ)
+          </summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>সময়কাল</th>
+                  <th>একাডেমিক ও BD H+ ব্যাকআপ</th>
+                  <th>🛡️ Plan A (Summer ’২৯)</th>
+                  <th>🔁 Plan B (Winter ’২৯/৩০ ফলব্যাক)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>ডিসে’২৬–জানু’২৭</b></td>
+                  <td>টেস্ট পরীক্ষা (৪–২৫ জানু, ১৩টি পত্র)</td>
+                  <td>A1 বন্ধ</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><b>ফেব–মে’২৭</b></td>
+                  <td>HSC মডেল টেস্ট + নাম/বানান যাচাই</td>
+                  <td>A1 বন্ধ</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><b>জুন–আগ’২৭</b></td>
+                  <td>সম্ভাব্য HSC + ১৮+ বয়সে পাসপোর্ট রিনিউ প্ল্যান</td>
+                  <td>বিশ্রাম + সেপ্টে A1 ব্যাচ বুকিং</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><b>সেপ্টে–নভে’২৭</b></td>
+                  <td>BD ভর্তি প্রস্তুতি (২–৩ ঘণ্টা/দিন)</td>
+                  <td>Goethe Online Live A1 + পরীক্ষা</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><b>ডিসে’২৭–মার্চ’২৮</b></td>
+                  <td>BUET/KUET/RUET/CUET/DU পরীক্ষা + HSC কাগজ/নোটারি</td>
+                  <td>ডিসে বিরতি → জানু–মার্চ ’২৮ A2 + নতুন পাসপোর্ট রেডি</td>
+                  <td>চাপ বেশি হলে A2 এপ্রিল ’২৮-এ শুরু!</td>
+                </tr>
+                <tr>
+                  <td><b>এপ্রিল–জুন’২৮</b></td>
+                  <td>GitHub প্রোজেক্ট + BD সিট নিশ্চিত রাখা</td>
+                  <td>Goethe B1 + পরীক্ষা</td>
+                  <td>Goethe A2 (বা B1 প্রস্তুতি)</td>
+                </tr>
+                <tr>
+                  <td><b>জুলাই–সেপ্টে’২৮</b></td>
+                  <td>BD H+ ক্লাস/সিট চালু রাখো</td>
+                  <td>Goethe B2 + পরীক্ষা</td>
+                  <td>Goethe B1/B2 রিটেক বাফার</td>
+                </tr>
+                <tr>
+                  <td><b>অক্টো–ডিসে’২৮</b></td>
+                  <td>BD H+ সক্রিয় (ক্রেডিট পাস ধরে রাখো!)</td>
+                  <td>uni-assist আবেদন (ডেডলাইন ১৫ জানু ’২৯) + Einladung</td>
+                  <td>Goethe B2 মডিউল ফিনিশিং + Fachsprache</td>
+                </tr>
+                <tr>
+                  <td><b>জানু–এপ্রিল’২৯</b></td>
+                  <td>ভিসা স্ট্যাম্প না হওয়া পর্যন্ত BD সিট ছাড়বে না!</td>
+                  <td>ব্লকড (€11,904) + ভিসা → মার্চ–এপ্রিল যাত্রা</td>
+                  <td>পোর্টফোলিও + ৪–৫টি T-Kurs ফাইনাল লিস্ট</td>
+                </tr>
+                <tr>
+                  <td><b>মে–অক্টো’২৯</b></td>
+                  <td>ভিসা স্ট্যাম্প পেলেই BD সিট নিয়ে চূড়ান্ত সিদ্ধান্ত</td>
+                  <td>জার্মানিতে T-Kurs ক্লাস শুরু</td>
+                  <td>
+                    মে–১৫ জুলাই আবেদন → জুলাই–আগস্ট ভিসা → সেপ্টে–অক্টো যাত্রা!
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- ==================== TAB 4: BUDGET & INCOME ==================== -->
+      <section class="view" id="tab-money">
+        <h1>💰 বাজেট ও মাসিক আয় ক্যালকুলেটর</h1>
+        <p class="mute">
+          বই, ঢাকা যাতায়াত, নোটারি ও ৩ মাসের ট্রাভেল ইন্স্যুরেন্স আলাদাভাবে
+          হিসাব করা হয়েছে — যাতে কোনো লুকানো খরচ না থাকে!
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🧮 বাজেট ক্যালকুলেটর</h3>
+            <div class="form-row">
+              <label for="rate">ইউরো রেট (৳)</label
+              ><input
+                id="rate"
+                type="number"
+                min="1"
+                step="0.01"
+                value="133.53"
+              />
+            </div>
+            <div class="form-hint">
+              ২৪ ডিসেম্বর ২০২৬ অনুযায়ী: €1 ≈ ৳133.53 (যাচাই করে বসাবে)
+            </div>
+            <div class="form-row">
+              <label for="prov">ব্লকড প্রোভাইডার (১২ মাস)</label>
+              <select id="prov">
+                <option value="227" selected>
+                  Expatrio (€119 + €9×12 = €227)
+                </option>
+                <option value="277.8">
+                  Fintiba (€159 + €9.90×12 = €277.80)
+                </option>
+                <option value="108.8">
+                  Care Concept (€50 + €4.90×12 = €108.80)
+                </option>
+              </select>
+            </div>
+            <div class="form-hint" style="color: var(--red)">
+              ⚠️ Coracle নতুন আবেদন নিচ্ছে না — তাই তালিকা থেকে বাদ দেওয়া হয়েছে।
+            </div>
+            <div class="form-row">
+              <label for="plan">Goethe ভাষা প্ল্যান</label>
+              <select id="plan">
+                <option value="135000">
+                  A1 নিজে, পরীক্ষা ছাড়া (৳১,৩৫,০০০)
+                </option>
+                <option value="149200">
+                  A1 নিজে + ৪টি পরীক্ষা (৳১,৪৯,২০০)
+                </option>
+                <option value="176500" selected>
+                  সব কোর্স + ৪টি পরীক্ষা (৳১,৭৬,৫০০)
+                </option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="bookTravel">বই + ঢাকা যাতায়াত + নোটারি (৳)</label
+              ><input
+                id="bookTravel"
+                type="number"
+                min="0"
+                step="1000"
+                value="35000"
+              />
+            </div>
+            <div class="form-hint">
+              ৪টি Goethe বই, পরীক্ষা ও VFS-এর জন্য ঝিনাইদহ–ঢাকা যাওয়া-আসা এবং
+              অনুবাদ/নোটারি
+            </div>
+            <div class="form-row">
+              <label for="ins">৩ মাসের ট্রাভেল ইন্স্যুরেন্স (€)</label
+              ><input id="ins" type="number" min="0" step="5" value="100" />
+            </div>
+            <div class="form-hint">
+              Expatrio Value Package নিলে ফ্রি পাওয়া যায় — তখন এখানে ০ বসাও
+            </div>
+            <div class="form-row">
+              <label for="unis">uni-assist আবেদন সংখ্যা</label
+              ><input
+                id="unis"
+                type="number"
+                min="1"
+                max="20"
+                step="1"
+                value="4"
+              />
+            </div>
+            <div class="form-row">
+              <label for="ticket">প্লেন টিকিট (৳)</label
+              ><input
+                id="ticket"
+                type="number"
+                min="0"
+                step="1000"
+                value="70000"
+              />
+            </div>
+            <div class="form-row">
+              <label for="sem">১ম সেমিস্টার ফি ও বই (€)</label
+              ><input id="sem" type="number" min="0" step="10" value="350" />
+            </div>
+            <div class="form-row">
+              <label for="buf">বাফার ও বাসার Kaution (৳)</label
+              ><input
+                id="buf"
+                type="number"
+                min="0"
+                step="5000"
+                value="200000"
+              />
+            </div>
+            <label class="chk-item" style="margin-top: 10px">
+              <input type="checkbox" id="ver" />
+              <span
+                >অতিরিক্ত ডকুমেন্ট ভেরিফিকেশন/রিটেক রিজার্ভ যোগ করো
+                (৳৩৫,০০০)</span
+              >
+            </label>
+
+            <div class="total-box">
+              <div
+                style="font-size: 13px; color: var(--mute); font-weight: 600"
+              >
+                মোট আনুমানিক বাজেট (ব্লকডসহ)
+              </div>
+              <div
+                id="totalBudget"
+                style="font-size: 30px; font-weight: 700; color: var(--ink)"
+              >
+                ৳০
+              </div>
+              <div
+                id="nonBlockedTxt"
+                style="font-size: 13px; font-weight: 600; color: var(--teal)"
+              >
+                ব্লকড বাদে অন্যান্য খরচ: ৳০
+              </div>
+              <div id="budgetGap" class="badge emerald" style="margin-top: 6px">
+                লোড হচ্ছে...
+              </div>
+              <p style="font-size: 12.2px; margin: 8px 0 0; color: var(--mute)">
+                💡 ব্লকড অ্যাকাউন্ট (€11,904) কোনো ফি নয় — জার্মানি গিয়ে মাসে
+                €992 করে ফেরত পাবে! (নিরাপদ টার্গেট: ৳২২–২৩ লাখ)
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🍩 বাজেটের ভাগ</h3>
+            <div class="chart-box" style="height: 310px">
+              <canvas id="budgetDonut"></canvas>
+              <div
+                id="budgetDonutFb"
+                class="ring-fallback"
+                style="display: none"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>📊 ব্লকড বাদে অন্যান্য খরচ (৳)</h3>
+            <div class="chart-box" style="height: 290px">
+              <canvas id="costsBar"></canvas>
+              <div
+                id="costsBarFb"
+                class="ring-fallback"
+                style="display: none"
+              ></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>🇩🇪 Goethe খরচের তুলনা (৳)</h3>
+            <div class="chart-box" style="height: 290px">
+              <canvas id="goetheBar"></canvas>
+              <div
+                id="goetheBarFb"
+                class="ring-fallback"
+                style="display: none"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>💼 কাজের দিন ও আয় ক্যালকুলেটর (§ 16b AufenthG)</h3>
+            <div class="form-row">
+              <label for="wage">মজুরি (€/ঘণ্টা, গ্রস)</label
+              ><input
+                id="wage"
+                type="number"
+                min="0"
+                step="0.1"
+                value="14.60"
+              />
+            </div>
+            <div class="form-hint">
+              ১ জানু ২০২৭ থেকে জার্মানির ন্যূনতম মজুরি €14.60/ঘণ্টা (২০২৬:
+              €13.90)
+            </div>
+            <div class="form-row">
+              <label for="hrs">শিফটে ঘণ্টা (০–১০)</label
+              ><input
+                id="hrs"
+                type="number"
+                min="0"
+                max="10"
+                step="0.5"
+                value="4"
+              />
+            </div>
+            <div class="form-row">
+              <label for="shifts">সপ্তাহে শিফট (০–৭)</label
+              ><input
+                id="shifts"
+                type="number"
+                min="0"
+                max="7"
+                step="1"
+                value="4"
+              />
+            </div>
+            <div class="form-row">
+              <label for="weeks">বছরে সপ্তাহ (০–৫২)</label
+              ><input
+                id="weeks"
+                type="number"
+                min="0"
+                max="52"
+                step="1"
+                value="48"
+              />
+            </div>
+
+            <div style="margin-top: 14px">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  gap: 8px;
+                  flex-wrap: wrap;
+                "
+              >
+                <strong id="workDaysTxt">০ / ১৪০ দিন</strong>
+                <span id="workBadge" class="badge emerald">✓ সীমার মধ্যে</span>
+              </div>
+              <div
+                id="workMethodTxt"
+                style="font-size: 12.2px; color: var(--mute); margin-top: 2px"
+              ></div>
+              <div class="prog-track">
+                <div class="prog-fill" id="workProg" style="width: 0%"></div>
+              </div>
+              <p
+                id="workIncomeTxt"
+                style="margin: 8px 0 2px; font-weight: 700"
+              ></p>
+              <div
+                id="workNoteTxt"
+                style="font-size: 12.8px; color: var(--mute)"
+              ></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📈 মাসিক গ্রস আয়ের তুলনা (€)</h3>
+            <div class="chart-box">
+              <canvas id="incomeBar"></canvas>
+              <div
+                id="incomeBarFb"
+                class="ring-fallback"
+                style="display: none"
+              ></div>
+            </div>
+            <p style="font-size: 12.5px; color: var(--mute); margin-top: 8px">
+              ⚠️ গ্রস আয়কে সরাসরি ব্লকড ভাতা €992-এর সমান ধরবে না! পেনশন/ট্যাক্স
+              কাটার পর নেট আয় কম হয়। আর T-Kurs-এর প্রথম সেমিস্টারে ১৬–২০ ঘণ্টা
+              কাজ করা ঝুঁকিপূর্ণ।
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="border-top: 4px solid var(--teal)">
+            <h3>🩺 হেলথ ইন্স্যুরেন্স: ডাবল হিসাব নয়</h3>
+            <p style="font-size: 14px; margin: 0">
+              জার্মানিতে পৌঁছে স্টুডেন্ট পাবলিক ইন্স্যুরেন্স (TK/AOK/Barmer —
+              ~€139–€151/মাস) তোমার €992 মাসিক ভাতা থেকেই কাটা হয়। শুধু ভিসার
+              জন্য শুরুর ৩ মাসের ট্রাভেল ইন্স্যুরেন্স আলাদা লাগে।
+            </p>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--gold)">
+            <h3>📢 ২০২৭ ব্লকড ও BAföG নোট</h3>
+            <p style="font-size: 14px; margin: 0">
+              ২০২৭ সালেও ব্লকড €992/মাস (€11,904/বছর) নিশ্চিত আছে। তবে ২০২৮–২৯-এ
+              বাড়তে পারে — তাই টাকা পাঠানোর আগে দূতাবাসের সর্বশেষ নোটিশ দেখে
+              নিও।
+            </p>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--emerald)">
+            <h3>🚫 ফ্রিল্যান্সিং ও ২০ ঘণ্টার নিয়ম</h3>
+            <p style="font-size: 14px; margin: 0">
+              Ausländerbehörde-এর আলাদা অনুমতি ছাড়া
+              ফ্রিল্যান্সিং/সেলফ-এমপ্লয়মেন্ট নিষিদ্ধ (§ 21(6))। টার্ম চলাকালে
+              সপ্তাহে ২০ ঘণ্টার বেশি কাজ করলে স্টুডেন্ট ইন্স্যুরেন্স সুবিধা
+              হারাতে পারো।
+            </p>
+          </div>
+        </div>
+
+        <details>
+          <summary>
+            🧾 পূর্ণাঙ্গ খরচের তালিকা (€1 = ৳133.53, ২৪ ডিসেম্বর ২০২৬)
+          </summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>খরচের খাত</th>
+                  <th>ইউরো (€)</th>
+                  <th>টাকায় (৳)</th>
+                  <th>নোট</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>🏦 ব্লকড অ্যাকাউন্ট</td>
+                  <td>€11,904</td>
+                  <td>৳১৫,৮৯,৫৪১</td>
+                  <td>নিজের টাকা; মাসে €992 ফেরত (২০২৬–২৭ নিশ্চিত)</td>
+                </tr>
+                <tr>
+                  <td>🧾 অ্যাকাউন্ট সেটআপ ও মাসিক ফি</td>
+                  <td>€227–€278</td>
+                  <td>৳৩০,৩১১–৳৩৭,০৯৫</td>
+                  <td>Expatrio (€119+€9×12) / Fintiba (€159+€9.90×12)</td>
+                </tr>
+                <tr>
+                  <td>🇩🇪 Goethe কোর্স ও ৪টি পরীক্ষা</td>
+                  <td>—</td>
+                  <td>৳১,৩৫,০০০–৳১,৭৬,৫০০</td>
+                  <td>বই ও যাতায়াত আলাদা</td>
+                </tr>
+                <tr>
+                  <td>📚 বই, ঢাকা যাতায়াত ও নোটারি</td>
+                  <td>—</td>
+                  <td>~৳৩৫,০০০</td>
+                  <td>Goethe বই + পরীক্ষা/VFS যাতায়াত + অনুবাদ</td>
+                </tr>
+                <tr>
+                  <td>🩺 ৩ মাসের ট্রাভেল ইন্স্যুরেন্স</td>
+                  <td>~€100 (বা €0)</td>
+                  <td>~৳১৩,৩৫৩</td>
+                  <td>Expatrio Value Package-এ ফ্রি পাওয়া যায়</td>
+                </tr>
+                <tr>
+                  <td>📨 uni-assist (৪টি আবেদন)</td>
+                  <td>€165</td>
+                  <td>৳২২,০৩২</td>
+                  <td>১মটি €75, পরের প্রতি €30</td>
+                </tr>
+                <tr>
+                  <td>🛂 ভিসা ফি + VFS</td>
+                  <td>€75 + VFS</td>
+                  <td>~৳১১,৯১৫</td>
+                  <td>VFS চার্জ বুকিংয়ের সময় যাচাই করবে</td>
+                </tr>
+                <tr>
+                  <td>✈️ প্লেন টিকিট</td>
+                  <td>—</td>
+                  <td>৳৫৭,০০০–৳৯০,০০০</td>
+                  <td>অফ-পিক সময়ে আগে কাটলে সাশ্রয়</td>
+                </tr>
+                <tr>
+                  <td>🎓 ১ম সেমিস্টার ফি ও বই</td>
+                  <td>€200–€570</td>
+                  <td>৳২৬,৭০৬–৳৭৬,১১২</td>
+                  <td>অধিকাংশ পাবলিক ভার্সিটিতে টিউশন €0</td>
+                </tr>
+                <tr>
+                  <td>🛡️ জরুরি বাফার ও Kaution</td>
+                  <td>—</td>
+                  <td>৳২,০০,০০০</td>
+                  <td>বাসার ডিপোজিট (Kaution) ও শুরুর খরচ</td>
+                </tr>
+                <tr>
+                  <td><b>✅ মোট নিরাপদ বাজেট</b></td>
+                  <td><b>—</b></td>
+                  <td><b>~৳২১,৯৫,৩৮৮</b></td>
+                  <td><b>টার্গেট: ৳২২–২৩ লাখ (বাফারসহ)</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- ==================== TAB 5: GERMAN LANGUAGE ==================== -->
+      <section class="view" id="tab-lang">
+        <h1>🇩🇪 জার্মান ভাষা ও Fachsprache</h1>
+        <p class="mute">
+          কার্ডে ক্লিক বা Space চাপো উল্টাতে • কুইজে পরপর একই শব্দ আসবে না!
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+              "
+            >
+              <h3 style="margin: 0">🃏 ফ্ল্যাশকার্ড</h3>
+              <span class="badge indigo" id="cardCounter">১ / ২৪</span>
+            </div>
+            <div class="pills" id="cardCats">
+              <button class="pill on" data-cat="">✨ সব ২৪</button>
+              <button class="pill" data-cat="math">📐 গণিত</button>
+              <button class="pill" data-cat="physics">⚡ পদার্থ</button>
+              <button class="pill" data-cat="ee">🔌 ইলেকট্রনিক্স/আইটি</button>
+            </div>
+            <div
+              class="flashcard"
+              id="flashcard"
+              tabindex="0"
+              role="button"
+              aria-label="ফ্ল্যাশকার্ড উল্টাতে ক্লিক করো"
+            ></div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: wrap;
+              "
+            >
+              <button class="btn secondary" id="prevCard">⬅️ আগের</button>
+              <button class="btn gold" id="shuffleCard">🔀 এলোমেলো</button>
+              <button class="btn secondary" id="nextCard">পরের ➡️</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+              "
+            >
+              <h3 style="margin: 0">🎲 কুইজ চ্যালেঞ্জ</h3>
+              <div style="display: flex; gap: 6px">
+                <span class="badge emerald" id="quizScore">✅ স্কোর: ০</span>
+                <span class="badge gold" id="quizStreak">🔥 স্ট্রিক: ০</span>
+              </div>
+            </div>
+            <div id="quizArea" style="margin: 12px 0"></div>
+            <button class="btn teal" id="newQuizBtn">🎲 নতুন প্রশ্ন</button>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 20px">
+          🏫 Goethe-Institut Dhaka ফি (২০২৬ যাচাইকৃত)
+        </h2>
+        <p class="mute" style="margin-top: -6px">
+          Online Live ও ক্লাসরুম একই কারিকুলাম ও ফি (প্রতি Intensive লেভেল ৯
+          সপ্তাহ, সপ্তাহে ৪ দিন)। ব্যাচ শুরু:
+          <b>জানুয়ারি, এপ্রিল, জুলাই ও সেপ্টেম্বর</b>।
+        </p>
+        <div class="grid-4">
+          <div class="card" style="border-top: 4px solid var(--teal)">
+            <h3>A1 🟢</h3>
+            <div>কোর্স: <b>৳২৭,৩০০</b> (অথবা নিজে ৳০)</div>
+            <div>পরীক্ষা: <b>৳১৪,২০০</b></div>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--indigo)">
+            <h3>A2 🔵</h3>
+            <div>কোর্স: <b>৳২৭,৩০০</b></div>
+            <div>পরীক্ষা: <b>৳১৫,৫০০</b></div>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--gold)">
+            <h3>B1 🟡</h3>
+            <div>কোর্স: <b>৳২৭,৩০০</b></div>
+            <div>পরীক্ষা: <b>৳১৮,৮০০</b> (১ মডিউল ৳৪,৭০০)</div>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--emerald)">
+            <h3>B2 🏆</h3>
+            <div>কোর্স: <b>৳২৭,৩০০</b></div>
+            <div>পরীক্ষা: <b>৳১৮,৮০০</b> (মডিউল রিটেক সম্ভব)</div>
+          </div>
+        </div>
+
+        <div
+          class="card"
+          style="border-left: 5px solid var(--gold); margin: 12px 0"
+        >
+          <b>📌 Goethe রেজিস্ট্রেশন সতর্কতা:</b> নিজে সরাসরি রেজিস্ট্রেশন করবে
+          (Goethe কোনো এজেন্টের সাথে কাজ করে না)। ভুল তথ্য দিলে ব্যান হতে পারে;
+          ছোট সংশোধনে ৳১,০০০ ফি লাগে।
+        </div>
+
+        <details>
+          <summary>🧾 সম্পূর্ণ Goethe খরচের তুলনা টেবিল</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>পদ্ধতি</th>
+                  <th>কোর্স ফি</th>
+                  <th>পরীক্ষার ফি</th>
+                  <th>মোট (বই ও যাতায়াত আলাদা)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A1 নিজে + A1 পরীক্ষা ছাড়া (৩ কোর্স, ৩ পরীক্ষা)</td>
+                  <td>৳৮১,৯০০</td>
+                  <td>৳৫৩,১০০</td>
+                  <td><b>৳১,৩৫,০০০</b></td>
+                </tr>
+                <tr>
+                  <td>A1 নিজে + A1 পরীক্ষাসহ (৩ কোর্স, ৪ পরীক্ষা)</td>
+                  <td>৳৮১,৯০০</td>
+                  <td>৳৬৭,৩০০</td>
+                  <td><b>৳১,৪৯,২০০</b></td>
+                </tr>
+                <tr>
+                  <td>A1–B2 সব কোর্স + ৪ পরীক্ষা (সেফ-ট্র্যাক)</td>
+                  <td>৳১,০৯,২০০</td>
+                  <td>৳৬৭,৩০০</td>
+                  <td><b>৳১,৭৬,৫০০</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 13px; margin: 6px 0 0; color: var(--mute)">
+            ℹ️ ধীরগতির কোর্স চাইলে হাফ-লেভেল (A1.1, A1.2 ইত্যাদি, ১০ সপ্তাহ,
+            সপ্তাহে ২ দিন) প্রতিটির ফি ৳১৩,৬৫০।
+          </p>
+        </details>
+
+        <div class="card" style="margin-top: 16px">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 10px;
+              margin-bottom: 10px;
+            "
+          >
+            <h3 style="margin: 0">📚 টেকনিক্যাল জার্মান শব্দতালিকা (২৪টি)</h3>
+            <input
+              id="wordSearch"
+              type="search"
+              placeholder="🔍 শব্দ খুঁজো (যেমন: Vektor, ভোল্টেজ)..."
+              style="min-width: 240px"
+            />
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>জার্মান শব্দ</th>
+                  <th>ইংরেজি</th>
+                  <th>বাংলা অর্থ</th>
+                  <th>বিষয়</th>
+                </tr>
+              </thead>
+              <tbody id="wordTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: TRACKER ==================== -->
+      <section class="view" id="tab-track">
+        <div
+          class="card"
+          style="
+            background: linear-gradient(
+              135deg,
+              var(--emerald-soft),
+              var(--teal-soft)
+            );
+            border-left: 6px solid var(--emerald);
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            <div>
+              <h1 style="margin: 0">✅ আমার অগ্রগতি ট্র্যাকার</h1>
+              <p class="mute" style="margin: 2px 0 0">
+                ১৯টি ক্রমানুসারী মাইলস্টোন, ১৩টি ডকুমেন্ট ও ১৩টি টেস্ট পরীক্ষা —
+                সব অটো-সেভ হয় তোমার ব্রাউজারে!
+              </p>
+            </div>
+            <div
+              style="font-size: 28px; font-weight: 700; color: var(--ink)"
+              id="overallPct"
+            >
+              ০%
+            </div>
+          </div>
+          <div class="prog-track" style="height: 14px; margin-top: 12px">
+            <div class="prog-fill" id="overallBar" style="width: 0%"></div>
+          </div>
+          <div
+            style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px"
+            class="no-print"
+          >
+            <button class="btn teal" id="exportBtn">
+              ⬇️ ব্যাকআপ নামাও (.json)
+            </button>
+            <label class="btn secondary" style="cursor: pointer">
+              ⬆️ ব্যাকআপ ফেরাও
+              <input type="file" id="importInput" accept=".json" hidden />
+            </label>
+            <button class="btn danger" id="resetBtn">🔄 রিসেট</button>
+          </div>
+        </div>
+
+        <div class="pills no-print" id="trackFilters">
+          <button class="pill on" data-tf="all">✨ সব দেখাও</button>
+          <button class="pill" data-tf="pending">⏳ বাকি আছে</button>
+          <button class="pill" data-tf="done">✅ সম্পন্ন</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>
+              📌 ১৯টি মাইলস্টোন (ক্রমানুসারে)
+              <span class="badge teal" id="trkTaskTxt">০ / ১৯</span>
+            </h3>
+            <div id="taskList"></div>
+          </div>
+          <div class="card">
+            <h3>
+              📄 ১৩টি জরুরি ডকুমেন্ট
+              <span class="badge emerald" id="trkDocTxt">০ / ১৩</span>
+            </h3>
+            <div id="docList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: VISA & HELP ==================== -->
+      <section class="view" id="tab-visa">
+        <h1>🛂 ভিসা, পাসপোর্ট ও সহায়তা</h1>
+        <p class="mute">
+          ১ জানুয়ারি ২০২৭ থেকে চালু নতুন Auslandsportal ও বাস্তব শর্ত অনুযায়ী
+          আপডেটকৃত।
+        </p>
+
+        <div class="pills" id="visaSubTabs">
+          <button class="pill on" data-sv="steps">🛂 ভিসা ধাপ</button>
+          <button class="pill" data-sv="passport">📘 পাসপোর্ট চেক</button>
+          <button class="pill" data-sv="rules">🛟 ব্যাকআপ ও ৭ নিয়ম</button>
+          <button class="pill" data-sv="links">🔗 অফিসিয়াল লিংক</button>
+        </div>
+
+        <!-- Sub-tab 1: Visa Steps -->
+        <div class="sub-view on" id="sv-steps">
+          <div class="grid-4">
+            <div class="card" style="border-top: 4px solid var(--indigo)">
+              <h3>১. Auslandsportal 💻</h3>
+              <p style="font-size: 14px; margin: 0">
+                বৈধ অ্যাডমিশন/Einladung পেলেই <b>digital.diplo.de/studium</b>-এ
+                অ্যাকাউন্ট খুলে ফর্ম পূরণ ও পরিষ্কার PDF আপলোড করো।
+              </p>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--teal)">
+              <h3>২. VFS অনলাইন রিভিউ 🔍</h3>
+              <p style="font-size: 14px; margin: 0">
+                VFS প্রথমে অনলাইনে সব কাগজ যাচাই করে। কোনো ঘাটতি থাকলে পোর্টালেই
+                সংশোধনের মেসেজ আসবে।
+              </p>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--gold)">
+              <h3>৩. সংক্ষিপ্ত বায়োমেট্রিক্স 🖐️</h3>
+              <p style="font-size: 14px; margin: 0">
+                নির্ধারিত দিনে VFS/দূতাবাসে মূল কাগজ, বায়োমেট্রিক ছবি,
+                ফিঙ্গারপ্রিন্ট ও ভিসা ফি (€75 টাকায় + VFS চার্জ)।
+              </p>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--emerald)">
+              <h3>৪. প্রসেসিং ও ফ্লাইট ✈️</h3>
+              <p style="font-size: 14px; margin: 0">
+                জমা দেওয়ার পর প্রায় <b>৪ সপ্তাহ</b> প্রসেসিং; পৌঁছানোর ৩ মাসের
+                আগে ভিসা ইস্যু হয় না। স্ট্যাম্প পেলেই টিকিট কাটো!
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card"
+            style="border-left: 6px solid var(--red); margin-top: 14px"
+          >
+            <h3>🚨 বাস্তব সতর্কতা (অবশ্যই মনে রাখবে)</h3>
+            <ul class="clean-list">
+              <li>
+                ⏳ <b>পুরোনো লিস্ট বন্ধ:</b> ২০২৬-এর শেষে পুরোনো ওয়েটিং লিস্ট
+                স্থায়ীভাবে বন্ধ — আগে ২৭+ মাস অপেক্ষা লেগেছিল এবং সেই সিরিয়াল
+                নতুন পোর্টালে স্থানান্তর হয় না।
+              </li>
+              <li>
+                ⚠️ <b>অ্যাডমিশন ছাড়া নয়:</b> বৈধ Admission/Einladung ছাড়া আবেদন
+                করলে সরাসরি বাতিল হবে। নতুন পোর্টালে কতদিন অপেক্ষা লাগবে তা এখনো
+                নিশ্চিত নয় — তাই <b>Winter ’29/30 ফলব্যাক</b> মাথায় রাখো।
+              </li>
+              <li>
+                ✅ <b>APS লাগে না:</b> বাংলাদেশের শিক্ষার্থীদের জন্য APS
+                সার্টিফিকেট প্রযোজ্য নয়।
+              </li>
+              <li>
+                🌐 <b>অনুবাদের নিয়ম:</b> বাংলা কাগজের শুধু
+                <b>এক ভাষায়</b> অনুবাদ জমা দেবে (জার্মান হলে ভালো, অথবা ইংরেজি)
+                — দুটো একসাথে নয়!
+              </li>
+              <li>
+                📸 <b>ছবি ও ইন্স্যুরেন্স:</b> ৩৫×৪৫ মিমি সাদা ব্যাকগ্রাউন্ড
+                বায়োমেট্রিক ছবি (মুখ ৭০–৮০%, ≤৬ মাস পুরোনো); পৌঁছানোর তারিখ থেকে
+                ≥৩ মাসের ট্রাভেল ইন্স্যুরেন্স।
+              </li>
+              <li>
+                🚫 <b>Coracle ও স্ক্যামার সাবধান:</b> Coracle নতুন আবেদন নিচ্ছে
+                না। আর ভিসা স্লটের জন্য কেউ টাকা চাইলে সরাসরি প্রতারণা!
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sub-tab 2: Passport Checker -->
+        <div class="sub-view" id="sv-passport">
+          <div class="card" style="max-width: 600px">
+            <h3>📘 পাসপোর্ট মেয়াদ যাচাই (গোপনীয়তা-সুরক্ষিত)</h3>
+            <p class="mute" style="font-size: 13.5px">
+              নিরাপত্তার জন্য এই ফাইলে কোনো ব্যক্তিগত পাসপোর্ট নম্বর বা
+              জন্মতারিখ সংরক্ষিত নেই। শুধু নিচে ইস্যু ও মেয়াদ শেষের তারিখ বসিয়ে
+              চেক করো:
+            </p>
+            <div class="form-row">
+              <label for="ppIssue">ইস্যুর তারিখ</label
+              ><input id="ppIssue" type="date" />
+            </div>
+            <div class="form-row">
+              <label for="ppExp">মেয়াদ শেষ</label
+              ><input id="ppExp" type="date" />
+            </div>
+            <div
+              id="ppResult"
+              style="
+                margin-top: 12px;
+                padding: 14px;
+                border-radius: 12px;
+                background: var(--bg-soft);
+                font-weight: 600;
+                line-height: 1.75;
+              "
+            >
+              📅 দুটি তারিখই দিলে Summer ’29, Winter ’29 ফলব্যাক ও পারমিট
+              রিনিউ—সব যাচাই দেখাবে।
+            </div>
+            <p style="font-size: 12.8px; color: var(--mute); margin-top: 10px">
+              💡 <b>টিপ:</b> ১৮ বছর পূর্ণ হওয়ার পর, বর্তমান পাসপোর্টের মেয়াদ যদি
+              ২০২৯-এর মধ্যে শেষ হয় বা ১০ বছরের পুরোনো হতে থাকে, তবে
+              <b>uni-assist ও ভিসা আবেদনের আগেই</b> নতুন ১০ বছরের পাসপোর্ট রিনিউ
+              করে নেবে!
+            </p>
+          </div>
+        </div>
+
+        <!-- Sub-tab 3: Backup & 7 Rules -->
+        <div class="sub-view" id="sv-rules">
+          <div class="grid-2">
+            <div class="card" style="border-top: 4px solid var(--teal)">
+              <h3>🏫 Studienkolleg (T-Kurs) — সঠিক নিয়ম</h3>
+              <ul class="clean-list">
+                <li>
+                  ✅ <b>যোগ্যতা:</b> HSC (বিজ্ঞান) কমপক্ষে ৫০% — তবে প্রতিটি
+                  Studienkolleg গণিত/পদার্থবিজ্ঞানের নম্বর ও নিজস্ব শর্ত
+                  আলাদাভাবে যাচাই করে।
+                </li>
+                <li>
+                  🇩🇪 <b>ভাষা ও FSP:</b> সাধারণত B1–B2 লাগে, তবে
+                  <b>অনেক পাবলিক T-Kurs সরাসরি B2</b> চায়। ১ বছরের কোর্স শেষে
+                  FSP পাস করলে সংশ্লিষ্ট ব্যাচেলরে ভর্তির যোগ্যতা মেলে (এটি
+                  আলাদা C1 সার্টিফিকেট নয়)।
+                </li>
+                <li>
+                  💰 <b>খরচ ও কাজ:</b> অধিকাংশ পাবলিক টিউশন €0
+                  (বাডেন-ভুর্টেমবার্গ ও বাভারিয়ার কিছু ভার্সিটিতে ব্যতিক্রম
+                  আছে)। § 16b অনুযায়ী ১৪০ ফুল / ২৮০ হাফ-ডে কাজ বৈধ।
+                </li>
+              </ul>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--indigo)">
+              <h3>🛟 BD ব্যাকআপ (anabin H+) — সঠিক নিয়ম</h3>
+              <ul class="clean-list">
+                <li>
+                  🎯 <b>টার্গেট:</b> <b>BUET, KUET, RUET, CUET, DU (ক)</b> —
+                  ভর্তির আগে anabin.kmk.org → Institutionen → Bangladesh-এ
+                  <b>H+</b> স্ট্যাটাস নিশ্চিত করো।
+                </li>
+                <li>
+                  ✅ <b>সরাসরি ব্যাচেলরের শর্ত:</b> শুধু ভর্তি থাকা যথেষ্ট নয় —
+                  HSC ≥৫০% +
+                  <b
+                    >H+ ভার্সিটিতে সংশ্লিষ্ট বিষয়ে পূর্ণ ১ বছরের ক্রেডিট সফলভাবে
+                    পাস</b
+                  >
+                  + প্রয়োজনীয় ভাষা যোগ্যতা লাগে (অথবা ২ বছরের ব্যাচেলর সংশ্লিষ্ট
+                  বিষয়ে / ৪ বছরের ব্যাচেলর যেকোনো বিষয়ে)।
+                </li>
+                <li>
+                  📊 <b>জার্মান ভাষাই শক্তি:</b> ২০২৬-এর প্রোগ্রামগুলোতেও ভালো
+                  অংশ জার্মান B2 চায় — তাই জার্মান শেখা কখনো বৃথা যাবে না!
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 16px">⚡ টিকে থাকার ৭টি কড়া নিয়ম</h3>
+          <div class="grid-3">
+            <div class="card">
+              <b>১. মুখস্থ নয় Fachsprache</b><br /><small
+                >গণিত/ফিজিক্সের জার্মান শব্দ বুঝে শেখো।</small
+              >
+            </div>
+            <div class="card">
+              <b>২. Selbststudium</b><br /><small
+                >আগের রাতে মুখস্থ নয়, প্রতিদিন অল্প অল্প পড়ো।</small
+              >
+            </div>
+            <div class="card">
+              <b>৩. Drittversuch সতর্কতা</b><br /><small
+                >একই বিষয়ে ৩ বার ফেল → পুরো জার্মানিতে বাতিল!</small
+              >
+            </div>
+            <div class="card">
+              <b>৪. কাজের সীমা মানো</b><br /><small
+                >১৪০ দিনের সীমা ও ২০ ঘণ্টা/সপ্তাহ ভাঙলে ভিসা ঝুঁকিতে।</small
+              >
+            </div>
+            <div class="card">
+              <b>৫. বাঙালি বাবল ভাঙো</b><br /><small
+                >জার্মান সহপাঠীদের সাথে কথা বলার অভ্যাস করো।</small
+              >
+            </div>
+            <div class="card">
+              <b>৬. ৪–৫টি পাবলিক T-Kurs</b><br /><small
+                >এজেন্সি ছাড়াই নিজে স্বচ্ছভাবে আবেদন করো।</small
+              >
+            </div>
+            <div class="card">
+              <b>৭. ঘুম, নামাজ ও খাবার</b><br /><small
+                >রুটিন ঠিক রাখলে মানসিক অবসাদ আসবে না।</small
+              >
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="border-left: 5px solid var(--indigo)">
+              <h3>💻 তোমার ২টি গোপন শক্তি</h3>
+              <ul class="clean-list">
+                <li>
+                  <b>GitHub → Werkstudent:</b> ESP32 / ESP8266 ও C++ প্রোজেক্ট
+                  সাজিয়ে রাখো — নিজের ফিল্ডে ভালো পার্ট-টাইম জব পাওয়া সহজ হবে।
+                </li>
+                <li>
+                  <b>নিজে রান্না ও বাজেটিং:</b> রান্না জানলে খরচ বাঁচবে, হালাল
+                  খাবার নিশ্চিত হবে, €992/মাস চালানো সহজ হবে।
+                </li>
+              </ul>
+            </div>
+            <div class="card" style="border-left: 5px solid var(--emerald)">
+              <h3>🕌 হালাল উপার্জন, কানাআত ও দ্বীনি শৃঙ্খলা</h3>
+              <ul class="clean-list">
+                <li>
+                  <b>হালাল জব:</b> অ্যালকোহল বা হারাম পণ্যমুক্ত কাজ (আইটি,
+                  ল্যাব, Werkstudent, হালাল ওয়্যারহাউস)।
+                </li>
+                <li>
+                  <b>কানাআত ও তাওয়াক্কুল:</b> অল্পে তুষ্ট থাকো, ৫ ওয়াক্ত নামাজ ও
+                  স্থানীয় মসজিদের সাথে যুক্ত থেকো।
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab 4: Official Links -->
+        <div class="sub-view" id="sv-links">
+          <div class="grid-3">
+            <a
+              class="link-card"
+              href="https://digital.diplo.de/studium"
+              target="_blank"
+              rel="noopener"
+              ><strong>🖥️ Consular Services Portal</strong
+              ><span>১ জানু ’২৭ থেকে অনলাইন স্টুডেন্ট ভিসা আবেদন</span
+              ><small>digital.diplo.de/studium ↗</small></a
+            >
+            <a
+              class="link-card"
+              href="https://dhaka.diplo.de"
+              target="_blank"
+              rel="noopener"
+              ><strong>🏛️ জার্মান দূতাবাস ঢাকা</strong
+              ><span>সর্বশেষ ভিসা চেকলিস্ট ও ফি নোটিশ</span
+              ><small>dhaka.diplo.de ↗</small></a
+            >
+            <a
+              class="link-card"
+              href="https://anabin.kmk.org"
+              target="_blank"
+              rel="noopener"
+              ><strong>🎓 anabin ডাটাবেস (KMK)</strong
+              ><span>বিশ্ববিদ্যালয়ের H+ স্ট্যাটাস যাচাই</span
+              ><small>anabin.kmk.org ↗</small></a
+            >
+            <a
+              class="link-card"
+              href="https://www.uni-assist.de/en/"
+              target="_blank"
+              rel="noopener"
+              ><strong>📨 uni-assist</strong
+              ><span>Studienkolleg ও ব্যাচেলর আবেদন (€75/€30)</span
+              ><small>uni-assist.de ↗</small></a
+            >
+            <a
+              class="link-card"
+              href="https://www.goethe.de/ins/bd/en/index.html"
+              target="_blank"
+              rel="noopener"
+              ><strong>🇩🇪 Goethe-Institut Dhaka</strong
+              ><span>ব্যাচ তারিখ, কোর্স ও পরীক্ষার ফি</span
+              ><small>goethe.de ↗</small></a
+            >
+            <a
+              class="link-card"
+              href="https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany/work"
+              target="_blank"
+              rel="noopener"
+              ><strong>💼 Make it in Germany</strong
+              ><span>বৈধ কাজের সীমা (১৪০ দিন) ও ক্যারিয়ার তথ্য</span
+              ><small>make-it-in-germany.com ↗</small></a
+            >
+            <a
+              class="link-card"
+              href="https://www.daad.de/en/"
+              target="_blank"
+              rel="noopener"
+              ><strong>🌟 DAAD Germany</strong
+              ><span>কোর্স সার্চ, ভর্তি যোগ্যতা ও স্কলারশিপ</span
+              ><small>daad.de ↗</small></a
+            >
+            <a
+              class="link-card"
+              href="https://www.expatrio.com/blocked-account"
+              target="_blank"
+              rel="noopener"
+              ><strong>🏦 Expatrio</strong
+              ><span>ব্লকড অ্যাকাউন্ট ও Value Package</span
+              ><small>expatrio.com ↗</small></a
+            >
+            <a
+              class="link-card"
+              href="https://www.fintiba.com/blocked-account-germany"
+              target="_blank"
+              rel="noopener"
+              ><strong>💳 Fintiba</strong><span>জার্মান ব্লকড অ্যাকাউন্ট</span
+              ><small>fintiba.com ↗</small></a
+            >
+          </div>
+
+          <div
+            class="card"
+            style="border-left: 5px solid var(--gold); margin-top: 14px"
+          >
+            <h3>🧐 টাকা খরচের আগে অফিসিয়াল সাইটে যাচাই করবে</h3>
+            <p style="margin: 0; font-size: 14.5px">
+              Goethe ফি ও ব্যাচ, HSC ও ভর্তি পরীক্ষার তারিখ, টিউশন ফি, ব্লকড
+              অ্যাকাউন্ট (২০২৮–২৯), কাজের সীমা, ন্যূনতম মজুরি, EU Blue Card সীমা
+              (২০২৬: €45,934.20 / ২০২৭: €48,108.60) এবং ইউরো রেট সময়ের সাথে
+              বদলায় — তাই সিদ্ধান্তের আগে সর্বদা অফিসিয়াল ওয়েবসাইটে মিলিয়ে নেবে।
+            </p>
+          </div>
+          <div
+            class="card"
+            style="border-left: 5px solid var(--red); margin-top: 14px"
+          >
+            <h3>🔐 Public GitHub নিরাপত্তা সতর্কতা</h3>
+            <p style="margin: 0; font-size: 14.5px">
+              তোমার GitHub রিপোজিটরি যদি <b>Public</b> হয়, তবে এই HTML ফাইলে বা
+              কোনো ব্যাকআপ ফাইলে কখনোই
+              <b
+                >পাসপোর্ট নম্বর, জন্মতারিখ, NID, জন্মনিবন্ধন নম্বর বা ব্যাংক
+                তথ্য</b
+              >
+              যোগ করবে না।
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
